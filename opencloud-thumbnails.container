@@ -1,0 +1,26 @@
+[Unit]
+Description=Opencloud thumbnails
+
+[Container]
+AutoUpdate=registry
+Image=docker.io/opencloudeu/opencloud-rolling:9
+Pod=opencloud.pod
+StartWithPod=true
+User=1000:1000
+
+Exec=thumbnails server
+
+# we are in a pod, only listen on loopback
+Environment=THUMBNAILS_HTTP_ADDR=127.0.0.1:9186
+Environment=MICRO_REGISTRY=memory
+Environment=OC_LOG_LEVEL=info
+Environment=OC_LOG_COLOR=false
+Environment=OC_LOG_PRETTY=false
+
+ReadOnly=true
+Tmpfs=/tmp:size=256m
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+TimeoutStartSec=900

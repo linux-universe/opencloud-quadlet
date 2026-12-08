@@ -1,5 +1,7 @@
 [Unit]
 Description=Opencloud web & backend
+Requires=opencloud-thumbnails.container
+After=opencloud-thumbnails.container
 
 [Container]
 AutoUpdate=registry
